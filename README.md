@@ -1,4 +1,9 @@
 # Response Filter Bundle
+
+[![Latest Stable Version](https://poser.pugx.org/hengebytes/response-filter-bundle/v/stable.svg)](https://packagist.org/packages/hengebytes/response-filter-bundle)
+[![Total Downloads](https://poser.pugx.org/hengebytes/response-filter-bundle/downloads.svg)](https://packagist.org/packages/hengebytes/response-filter-bundle)
+[![License](https://poser.pugx.org/hengebytes/response-filter-bundle/license.svg)](https://packagist.org/packages/hengebytes/response-filter-bundle)
+
 This bundle provides a way to filter the response of async web services core bundle.
 
 
