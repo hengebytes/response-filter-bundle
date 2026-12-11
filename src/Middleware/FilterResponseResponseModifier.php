@@ -7,8 +7,11 @@ use Hengebytes\WebserviceCoreAsyncBundle\Callback\OnResponseReceivedCallback;
 use Hengebytes\WebserviceCoreAsyncBundle\Middleware\ResponseModificationInterface;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\AsyncResponse;
 use Hengebytes\WebserviceCoreAsyncBundle\Response\ParsedResponse;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-class FilterResponseResponseModifier implements ResponseModificationInterface
+// After ResponseParserResponseModifier (220) and LogResponseModifier (210), before StoreToCacheResponseModifier (-200)
+#[AsTaggedItem(priority: 180)]
+readonly class FilterResponseResponseModifier implements ResponseModificationInterface
 {
     public function __construct(private ResponseFilterHandler $responseFilterHandler)
     {
@@ -29,10 +32,5 @@ class FilterResponseResponseModifier implements ResponseModificationInterface
     public function supports(AsyncResponse $response): bool
     {
         return !$response->isCached;
-    }
-
-    public static function getPriority(): int
-    {
-        return 180; // before store to cache
     }
 }

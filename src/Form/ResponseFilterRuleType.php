@@ -12,11 +12,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ResponseFilterRuleType extends AbstractType
 {
-    /**
-     * @param FormBuilderInterface $builder
-     * @param array $options
-     */
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('service', TextType::class, [

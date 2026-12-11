@@ -13,14 +13,21 @@
     "license": "MIT",
     "require": {
         "php": ">=8.3",
-        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0",
         "doctrine/orm": "^3.0",
-        "symfony/orm-pack": "^2.4",
-        "hengebytes/webservice-core-async-bundle": "*"
+        "hengebytes/webservice-core-async-bundle": "^2.0",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4 || ^8.0"
     },
     "suggest": {
-        "symfony/routing": "For have default view for manage filters rules",
-        "symfony/twig-bundle": "For have default view for manage filters rules"
+        "symfony/console": "For the hb_response_filter:manage command",
+        "symfony/validator": "For validating rules in the command and the admin pages",
+        "symfony/framework-bundle": "For the admin pages to manage filter rules",
+        "symfony/form": "For the admin pages to manage filter rules",
+        "symfony/routing": "For the admin pages to manage filter rules",
+        "symfony/twig-bundle": "For the admin pages to manage filter rules"
     },
     "autoload": {
         "psr-4": {

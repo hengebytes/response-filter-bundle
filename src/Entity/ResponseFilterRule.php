@@ -23,7 +23,7 @@ class ResponseFilterRule
 
     #[Assert\Length(max: 255)]
     #[ORM\Column(length: 255, nullable: true)]
-    public ?string $subService;
+    public ?string $subService = null;
 
     #[Assert\NotBlank]
     #[Assert\Length(max: 255)]

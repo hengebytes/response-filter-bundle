@@ -17,6 +17,24 @@ return [
 ];
 ```
 
+## Doctrine mapping
+The rules are stored in the `ResponseFilterRule` entity. DoctrineBundle 3 does not map bundle entities automatically:
+```yaml
+# config/packages/doctrine.yaml
+doctrine:
+    orm:
+        mappings:
+            HBResponseFilterBundle:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/vendor/hengebytes/response-filter-bundle/src/Entity'
+                prefix: 'Hengebytes\ResponseFilterBundle\Entity'
+```
+
+## Middleware priority
+The filter runs as response middleware with `#[AsTaggedItem(priority: 180)]`: after the response is parsed (220) and
+logged (210), before it is stored in the cache (-200). So the log has the original response and the cache the filtered one.
+
 ## Generate migration
 ```bash
 php bin/console doctrine:migrations:diff
